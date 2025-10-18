@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tap Counter</title>
+  <style>
+    body {
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2em;
+    }
+    #count {
+      font-size: 5em;
+      margin: 20px 0;
+    }
+    button {
+      font-size: 1.5em;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    button:active {
+      transform: scale(0.97);
+    }
+    #reset {
+      margin-top: 20px;
+      background: #e74c3c;
+    }
+    #reset:hover {
+      background: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <h1>Tap Counter</h1>
+  <div id="count">0</div>
+  <button id="tapBtn">Tap Me</button>
+  <button id="reset">Reset</button>
+
+  <script>
+    let count = 0;
+    const countDisplay = document.getElementById("count");
+    const tapBtn = document.getElementById("tapBtn");
+    const resetBtn = document.getElementById("reset");
+
+    tapBtn.addEventListener("click", () => {
+      count++;
+      countDisplay.textContent = count;
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      countDisplay.textContent = count;
+    });
+  </script>
+</body>
+</html>
